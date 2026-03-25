@@ -21,6 +21,7 @@ public sealed class OrdoDbContext : DbContext
             entity.HasKey(todo => todo.Id);
             entity.Property(todo => todo.Title).HasMaxLength(200).IsRequired();
             entity.Property(todo => todo.CreatedAtUtc).IsRequired();
+            entity.Property(todo => todo.DueDate).IsRequired();
         });
     }
 }

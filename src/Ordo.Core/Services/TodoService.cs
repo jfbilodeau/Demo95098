@@ -20,7 +20,7 @@ public sealed class TodoService : ITodoService
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<TodoItem> AddAsync(string title, CancellationToken cancellationToken)
+    public async Task<TodoItem> AddAsync(string title, DateOnly dueDate, CancellationToken cancellationToken)
     {
         var normalizedTitle = title?.Trim() ?? string.Empty;
         if (string.IsNullOrWhiteSpace(normalizedTitle))
@@ -33,7 +33,8 @@ public sealed class TodoService : ITodoService
             Id = Guid.NewGuid(),
             Title = normalizedTitle,
             IsCompleted = false,
-            CreatedAtUtc = DateTime.UtcNow
+            CreatedAtUtc = DateTime.UtcNow,
+            DueDate = dueDate
         };
 
         _dbContext.Todos.Add(todo);

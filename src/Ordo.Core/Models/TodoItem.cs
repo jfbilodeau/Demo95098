@@ -9,4 +9,6 @@ public class TodoItem
     public bool IsCompleted { get; set; }
 
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+
+    public DateOnly DueDate { get; set; }
 }

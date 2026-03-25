@@ -6,7 +6,7 @@ public interface ITodoService
 {
     Task<IReadOnlyList<TodoItem>> GetAllAsync(CancellationToken cancellationToken);
 
-    Task<TodoItem> AddAsync(string title, CancellationToken cancellationToken);
+    Task<TodoItem> AddAsync(string title, DateOnly dueDate, CancellationToken cancellationToken);
 
     Task<bool> ToggleCompletedAsync(Guid id, CancellationToken cancellationToken);
 
